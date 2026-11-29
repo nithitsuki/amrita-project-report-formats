@@ -1,0 +1,30 @@
+# Raw source material: contains student names, roll numbers and personal
+# email addresses. Kept locally, never committed.
+emails/
+originals/
+*.eml
+*.msg
+
+# LaTeX build artefacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+
+# OS noise
+.DS_Store
+
+# Generated comparison renders (not part of the templates)
+comparisons/
+
+# Typst compile output (preview.pdf is tracked separately)
+typst/report-template.pdf
+
+# Generated demo copy
+demo/
