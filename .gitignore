@@ -16,6 +16,8 @@ originals/
 *.fdb_latexmk
 *.synctex.gz
 *.xdv
+*.bbl
+*.blg
 
 # OS noise
 .DS_Store
@@ -23,8 +25,9 @@ originals/
 # Generated comparison renders (not part of the templates)
 comparisons/
 
-# Typst compile output (preview.pdf is tracked separately)
+# Typst compile output (preview.pdf and course-preview.pdf are tracked)
 typst/report-template.pdf
+typst/course-report.pdf
 
 # Generated demo copy
 demo/

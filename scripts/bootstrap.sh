@@ -5,6 +5,14 @@
 
 set -u
 
+COURSE_DEMO=0
+for arg in "$@"; do
+  case "$arg" in
+    --course) COURSE_DEMO=1 ;;
+    -h|--help) printf 'Usage: %s [--course]\n' "$0"; exit 0 ;;
+  esac
+done
+
 REPO_URL="${REPO_URL:-https://github.com/nithitsuki/amrita-project-report-formats.git}"
 DEST="${REPO_DIR:-$HOME/amrita-report-demo}"
 
@@ -215,18 +223,27 @@ if ! get_repo; then
   exit 1
 fi
 
-if [ ! -f "$DEST/typst/report-template.typ" ] || [ ! -f "$DEST/typst/amrita_logo.png" ]; then
+if [ ! -f "$DEST/typst/report-template.typ" ] || [ ! -f "$DEST/typst/amrita_logo.png" ] || [ ! -f "$DEST/typst/course-report.typ" ] || [ ! -f "$DEST/typst/amrita_logo_full.png" ]; then
   warn "The template files are missing from $DEST."
   exit 1
 fi
 
-DEMO="$DEST/demo"
+if [ "$COURSE_DEMO" = "1" ]; then
+  DEMO="$DEST/demo-course"
+  TEMPLATE="$DEST/typst/course-report.typ"
+  LOGO_NAME="amrita_logo_full.png"
+else
+  DEMO="$DEST/demo"
+  TEMPLATE="$DEST/typst/report-template.typ"
+  LOGO_NAME="amrita_logo.png"
+fi
+
 mkdir -p "$DEMO" || exit 1
 if [ ! -f "$DEMO/report.typ" ]; then
-  cp "$DEST/typst/report-template.typ" "$DEMO/report.typ" || exit 1
+  cp "$TEMPLATE" "$DEMO/report.typ" || exit 1
 fi
-if [ ! -f "$DEMO/amrita_logo.png" ]; then
-  cp "$DEST/typst/amrita_logo.png" "$DEMO/amrita_logo.png" || exit 1
+if [ ! -f "$DEMO/$LOGO_NAME" ]; then
+  cp "$DEST/typst/$LOGO_NAME" "$DEMO/$LOGO_NAME" || exit 1
 fi
 say "Demo folder: $DEMO"
 
@@ -241,7 +258,7 @@ if ! find_typst; then
 fi
 say "Using Typst: $TYPST ($("$TYPST" --version 2>/dev/null || echo 'unknown version'))"
 
-say "Compiling demo/report.typ..."
+say "Compiling report.typ..."
 if ! "$TYPST" compile "$DEMO/report.typ" "$DEMO/report.pdf"; then
   warn "Typst is installed, but the demo failed to compile."
   warn "Run it manually: cd \"$DEMO\" && \"$TYPST\" compile report.typ"

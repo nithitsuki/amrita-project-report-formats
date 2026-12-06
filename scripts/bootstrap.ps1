@@ -1,5 +1,8 @@
 # One-shot installer for the Amrita report demo.
 # Installs Git and Typst when missing, clones the template, compiles it and opens it.
+# Pass -Course to build the 23CSE472 course-project demo instead.
+
+param([switch]$Course)
 
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
@@ -145,18 +148,27 @@ if (-not (Get-Repo)) {
     exit 1
 }
 
-if (-not (Test-Path (Join-Path $Dest "typst\report-template.typ"))) {
+if (-not (Test-Path (Join-Path $Dest "typst\report-template.typ")) -or -not (Test-Path (Join-Path $Dest "typst\course-report.typ"))) {
     Write-Warn "The template files are missing from $Dest."
     exit 1
 }
 
-$Demo = Join-Path $Dest "demo"
+if ($Course) {
+    $Demo = Join-Path $Dest "demo-course"
+    $Template = Join-Path $Dest "typst\course-report.typ"
+    $LogoName = "amrita_logo_full.png"
+} else {
+    $Demo = Join-Path $Dest "demo"
+    $Template = Join-Path $Dest "typst\report-template.typ"
+    $LogoName = "amrita_logo.png"
+}
+
 New-Item -ItemType Directory -Force -Path $Demo | Out-Null
 if (-not (Test-Path (Join-Path $Demo "report.typ"))) {
-    Copy-Item (Join-Path $Dest "typst\report-template.typ") (Join-Path $Demo "report.typ")
+    Copy-Item $Template (Join-Path $Demo "report.typ")
 }
-if (-not (Test-Path (Join-Path $Demo "amrita_logo.png"))) {
-    Copy-Item (Join-Path $Dest "typst\amrita_logo.png") (Join-Path $Demo "amrita_logo.png")
+if (-not (Test-Path (Join-Path $Demo $LogoName))) {
+    Copy-Item (Join-Path $Dest "typst\$LogoName") (Join-Path $Demo $LogoName)
 }
 Write-Step "Demo folder: $Demo"
 
@@ -173,7 +185,7 @@ if (-not $typst) {
 }
 Write-Step "Using Typst: $typst"
 
-Write-Step "Compiling demo\report.typ..."
+Write-Step "Compiling report.typ..."
 & $typst compile (Join-Path $Demo "report.typ") (Join-Path $Demo "report.pdf")
 if ($LASTEXITCODE -ne 0) {
     Write-Warn "Typst is installed, but the demo failed to compile."

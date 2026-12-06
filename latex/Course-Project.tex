@@ -1,0 +1,412 @@
+% =====================================================================
+%  COURSE PROJECT REPORT TEMPLATE
+%  23CSE472 - Artificial Intelligence and Robotics
+%  Dept. of CSE, Amrita School of Computing, Bengaluru
+%
+%  This is the COURSE-PROJECT format (minimum 25 pages). It is NOT the
+%  capstone format. For 23CSE498 / 22AIE498 / 23AID498 use CSE.tex,
+%  CSE-AI.tex or AIDS.tex in this folder.
+%
+%  COMPILE (pdfLaTeX)
+%    pdflatex Course-Project.tex
+%    pdflatex Course-Project.tex
+%  (run twice so the contents, lists and page numbers are filled in)
+%
+%  Keep amrita_logo_full.png in this folder.
+%
+%  BUILD FIXES over the circulated source
+%    - undefined \justify (default LaTeX is already justified)
+%    - \vskip without a length in the chapter title format
+%    - case-sensitive univa.png / univA.png logo path
+%    - contents and list entries added after the lists
+%    - continuous roman numbering in the front matter
+%
+%  RED TEXT marks placeholders from the official template. Replace it
+%  with your own details and delete the red instruction notes.
+% =====================================================================
+\documentclass[a4paper,12pt]{report}
+
+% ---------------- Page setup (official course template) --------------
+\usepackage[margin=0.8in]{geometry}
+\setlength{\headheight}{14.5pt}
+
+% ---------------- Packages -------------------------------------------
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{graphicx}
+\usepackage[english]{babel}
+\usepackage[autostyle,english=american]{csquotes}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\usepackage{titletoc}
+\usepackage{titlesec}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{./}}
+\onehalfspacing
+\setcounter{tocdepth}{3}
+
+\definecolor{wordred}{HTML}{FF0000}
+\newcommand{\red}[1]{\textcolor{wordred}{#1}}
+
+% =====================================================================
+%  EDIT THESE DETAILS
+% =====================================================================
+\newcommand{\projecttitle}{Project Title}
+\newcommand{\coursecode}{23CSE472}
+\newcommand{\coursename}{ARTIFICIAL INTELLIGENCE AND ROBOTICS}
+\newcommand{\degree}{Bachelor of Technology}
+\newcommand{\branch}{Computer Science and Engineering}
+\newcommand{\school}{Amrita School of Computing}
+\newcommand{\university}{Amrita Vishwa Vidyapeetham}
+\newcommand{\campus}{Bengaluru - 560 035}
+\newcommand{\monthyear}{December 2026}
+
+% Guide / faculty details printed on the bonafide certificate.
+\newcommand{\guidename}{\textless{}GUIDE NAME\textgreater{}}
+\newcommand{\guidedesignation}{\textless{}DESIGNATION\textgreater{}}
+\newcommand{\guidedepartment}{Dept. of CSE}
+\newcommand{\guideschool}{Amrita School of Computing, Bengaluru}
+\newcommand{\guideuniversity}{Amrita Vishwa Vidyapeetham, India}
+
+% =====================================================================
+%  HEADERS AND FOOTERS
+%  Front matter: centred roman page number.
+%  Chapters: chapter name (left) | month, year (right);
+%            dept. (left) | Page n (right).
+% =====================================================================
+\fancypagestyle{front}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\thepage}%
+}
+\fancypagestyle{main}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[L]{\leftmark}%
+  \fancyhead[R]{\monthyear}%
+  \fancyfoot[L]{Dept. of CSE, ASC, Bengaluru}%
+  \fancyfoot[R]{Page \thepage}%
+}
+% Chapter opening pages must keep the running header too.
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyhead[L]{\leftmark}%
+  \fancyhead[R]{\monthyear}%
+  \fancyfoot[L]{Dept. of CSE, ASC, Bengaluru}%
+  \fancyfoot[R]{Page \thepage}%
+}
+\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{#1}}{}}
+\renewcommand{\sectionmark}[1]{}
+
+% ---------------- Headings -------------------------------------------
+% "Chapter 1" then the chapter title, both centred and bold.
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\filcenter}
+  {\huge\chaptername~\thechapter}{3.8ex}{\Huge}[\vskip 0pt]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+
+\addto\captionsenglish{%
+  \renewcommand{\contentsname}{TABLE OF CONTENTS}%
+  \renewcommand{\listfigurename}{List of Figures}%
+  \renewcommand{\listtablename}{List of Tables}%
+  \renewcommand{\bibname}{References}%
+}
+
+% Heading for unnumbered front-matter pages, also added to the contents.
+\newcommand{\frontheading}[1]{%
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{#1}%
+  \begin{center}\Large\bfseries #1\end{center}%
+}
+
+% Placeholder box for figures (replace with \includegraphics).
+\newcommand{\figplaceholder}[1]{%
+  \fbox{\parbox[c][1.6in][c]{0.7\linewidth}{\centering\itshape #1}}}
+
+% =====================================================================
+%  BODY
+% =====================================================================
+\begin{document}
+
+% ---------------- Title page (unnumbered) ----------------------------
+\hypersetup{pageanchor=false}
+\pagenumbering{gobble}
+\thispagestyle{empty}
+\begin{large}
+  \begin{center}
+    {\Large\bfseries\red{\projecttitle}}\\[1.15cm]
+    \textbf{A PROJECT REPORT}\\
+    \textbf{(\coursecode\ \coursename)}\\[1.15cm]
+    \textbf{Submitted by}\\[1.5cm]
+    {\Large\red{BL.SC.U4CSE24------ \hspace{1cm} Name1}}\\[0.3cm]
+    {\Large\red{BL.SC.U4CSE24------ \hspace{1cm} Name2}}\\[0.3cm]
+    {\Large\red{BL.SC.U4CSE24------ \hspace{1cm} Name3}}\\[0.3cm]
+    {\Large\red{BL.SC.U4CSE24------ \hspace{1cm} Name4}}\\[1.5cm]
+    {\Large\bfseries \MakeUppercase{\degree}}\\[1cm]
+    \textbf{IN}\\[1cm]
+    {\Large\textbf{\MakeUppercase{\branch}}}\\[1cm]
+    \includegraphics[scale=0.5]{amrita_logo_full.png}\\[1.5cm]
+    \MakeUppercase{\school}\\
+    \MakeUppercase{\university}\\
+    \MakeUppercase{\campus}\\
+    \MakeUppercase{\monthyear}
+  \end{center}
+\end{large}
+
+% ---------------- Bonafide certificate (unnumbered) ------------------
+\newpage
+\thispagestyle{empty}
+\begin{center}
+  {\large \MakeUppercase{\university}}\\[0.2cm]
+  {\large \MakeUppercase{\school}}\\[0.2cm]
+  {\large BENGALURU, 560035}\\[0.5cm]
+  \includegraphics[scale=0.4]{amrita_logo_full.png}\\[0.5cm]
+  {\large\bfseries BONAFIDE CERTIFICATE}\\[0.5cm]
+
+  This is to certify that the project report entitled
+  \textbf{\enquote{\red{\projecttitle}}} submitted by
+
+  \begin{center}
+    {\Large
+    \begin{tabular}{ll}
+      \red{BL.SC.U4CSE24xxx} & Name1 \\
+      \red{BL.SC.U4CSE24xxx} & Name2 \\
+      \red{BL.SC.U4CSE24xxx} & Name3 \\
+      \red{BL.SC.U4CSE24xxx} & Name4 \\
+    \end{tabular}}
+  \end{center}
+
+  in partial fulfillment of the requirements of the course
+  \coursecode\ - \coursename, as part of the \degree\ degree in
+  \textbf{\enquote{\MakeUppercase{\branch}}}, is a bonafide record of the work carried out
+  under my guidance and supervision at \school, Bengaluru.
+
+  \vspace{1.5cm}
+  \makebox[\textwidth]{\hfill \red{\guidename}}\\
+  \makebox[\textwidth]{\hfill \red{\guidedesignation}}\\
+  \makebox[\textwidth]{\hfill \guidedepartment}\\
+  \makebox[\textwidth]{\hfill \guideschool}\\
+  \makebox[\textwidth]{\hfill \guideuniversity}\\
+
+  \vspace{2.5cm}
+  This project report was evaluated on \red{\textbf{Date}}.
+\end{center}
+
+% =====================================================================
+%  FRONT MATTER  (roman page numbers, continuous)
+% =====================================================================
+\hypersetup{pageanchor=true}
+\clearpage
+\pagestyle{front}
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ---------------- Acknowledgements -----------------------------------
+\frontheading{ACKNOWLEDGEMENTS}
+The satisfaction that accompanies the successful completion of any task
+would be incomplete without mentioning the people who made it possible,
+and whose constant encouragement and guidance have been a source of
+inspiration throughout the course of this project work.
+
+We offer our sincere pranams at the lotus feet of \textbf{\enquote{AMMA,}
+MATA AMRITANANDAMAYI DEVI}, who showered her blessings upon us
+throughout the course of this project work.
+
+We owe our gratitude to \textbf{Prof. Manoj P.}, Director, Amrita Vishwa
+Vidyapeetham, Bengaluru Campus. We would like to place our heartfelt
+gratitude to \textbf{Dr. Gopalakrishnan E. A.}, Chairperson \& Principal,
+Amrita School of Computing and Amrita School of AI, Bengaluru for his
+valuable support and inspiration.
+
+It is a great pleasure to express our gratitude and indebtedness to our
+faculty, \red{\textbf{\guidename, \guidedesignation}}, Department of
+Computer Science and Engineering, \school, Bengaluru, for his/her
+valuable guidance, encouragement, and moral support throughout the
+project work.
+
+Finally, we are forever grateful to our parents, who have loved,
+supported, and encouraged us in all our endeavors.
+
+% ---------------- Abstract -------------------------------------------
+\frontheading{ABSTRACT}
+\red{One paragraph summary of the project...}
+
+% ---------------- Contents, figures, tables --------------------------
+\clearpage
+\tableofcontents
+\thispagestyle{front}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{LIST OF FIGURES}
+\listoffigures
+\thispagestyle{front}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{LIST OF TABLES}
+\listoftables
+\thispagestyle{front}
+
+% ---------------- Abbreviations --------------------------------------
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{ABBREVIATIONS}
+\section*{\huge Abbreviations}
+\vspace{1.2cm}
+\begin{tabular}{lll}
+TT  & -- & Truth Table \\
+ANF & -- & Algebraic Normal Form \\
+\end{tabular}
+
+% =====================================================================
+%  MAIN CHAPTERS  (arabic page numbers starting at 1)
+% =====================================================================
+\clearpage
+\pagestyle{main}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ---------------- Chapter 1 ------------------------------------------
+\chapter{INTRODUCTION}
+
+\section{title of first section in this chapter}
+Write the introduction here. Explain the problem and briefly how you
+solve it. Refer to every figure and table in the text.
+
+\section{second section if any}
+Text.
+
+\section{third section if any}
+Text.
+
+\section{fourth section if any}
+Text.
+
+\section{fifth section if any}
+Text.
+
+\vspace{0.6cm}
+{\bfseries\red{The content of the report should be a minimum of 25 pages.}}\\[0.3cm]
+{\large\bfseries\red{Chapter name to be included in the left side of the header.\\
+All figures must be numbered and titled.\\
+All figures should be referred and explained in detail.}}
+
+% ---------------- Chapter 2 ------------------------------------------
+\clearpage
+\chapter{SYSTEM DESIGN}
+
+\section{title of first section in this chapter}
+Write about the environment design and explain the system that is used
+for the project.
+
+{\large\bfseries\red{All figures must be numbered and titled.\\
+All figures should be referred and explained in detail.}}
+
+\begin{figure}[h!]
+  \centering
+  \figplaceholder{Insert figure here}
+  % \includegraphics[width=0.7\linewidth]{your-figure.png}
+  \caption{add fig name}
+  \label{fig:example}
+\end{figure}
+
+Fig.~\ref{fig:example} shows an example figure.
+
+% ---------------- Chapter 3 ------------------------------------------
+\clearpage
+\chapter{METHODOLOGY USED}
+
+Write about the methodologies used in the project, such as forward or
+inverse kinematics, path planning, and control algorithms.
+
+\section{Methodology}
+Describe the method here.
+
+% ---------------- Chapter 4 ------------------------------------------
+\clearpage
+\chapter{SYSTEM IMPLEMENTATION}
+
+\section{Modules used with description}
+Describe each module here.
+
+{\large\bfseries\red{All figures must be numbered and titled.\\
+All figures should be referred and explained in detail.}}
+
+\begin{table}[h!]
+  \centering
+  \caption{Modules and their descriptions}
+  \label{tab:modules}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Module} & \textbf{Description} \\
+    \midrule
+    Module A & Description of module A \\
+    Module B & Description of module B \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Table~\ref{tab:modules} lists the modules used in the project.
+
+% ---------------- Chapter 5 ------------------------------------------
+\clearpage
+\chapter{RESULTS AND ANALYSIS}
+
+With figures, explain one ideal case and at least two non-ideal cases
+that were recorded during the project.
+
+\section{Ideal case}
+Describe the ideal case here.
+
+\section{Non-ideal cases}
+Describe at least two non-ideal cases here.
+
+% ---------------- Chapter 6 ------------------------------------------
+\clearpage
+\chapter{CONCLUSION}
+
+Write the conclusion of the project here.
+
+% ---------------- Appendix (optional) --------------------------------
+% \appendix
+% \chapter{Title of Appendix}
+% Appendix content.
+
+% =====================================================================
+%  REFERENCES
+%  Numbered in the order they are cited. Add \bibitem entries as needed.
+%  (Or replace this block with BibTeX:
+%     \bibliographystyle{ieeetr}
+%     \bibliography{references}
+%  )
+% =====================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{REFERENCES}
+\markboth{REFERENCES}{}
+\begin{singlespace}
+\begin{thebibliography}{99}
+
+\bibitem{uhrig1995}
+R. E. Uhrig, \enquote{Introduction to Artificial Neural Networks}, in
+\emph{Proceedings of the IEEE IECON 21st International Conference on
+Industrial Electronics, Control, and Instrumentation}, vol. 1, 1995,
+pp. 33--37.
+
+\bibitem{carni2006}
+D. L. Carn and D. Grimaldi, \enquote{ANN based demodulator for UMTS
+signal measurements}, \emph{Measurement}, vol. 39, no. 10,
+pp. 877--883, 2006.
+
+\end{thebibliography}
+\end{singlespace}
+
+\end{document}
