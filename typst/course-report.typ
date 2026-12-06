@@ -31,7 +31,7 @@
 #let guideuniversity = "Amrita Vishwa Vidyapeetham, India"
 
 // Leave as none for four placeholder rows. Or provide:
-// ((roll: "BL.SC.U4CSE24------", name: "A. Student"), ...)
+// ((roll: "BL.SC.U4CSE24——", name: "A. Student"), ...)
 #let students = none
 
 #let abstract = [One paragraph summary of the project...]
@@ -51,7 +51,7 @@
 
 #let rows = if students == none {
   (1, 2, 3, 4).map(n => (
-    roll: "BL.SC.U4CSE24------",
+    roll: "BL.SC.U4CSE24——",
     name: "Name" + str(n),
   ))
 } else {
@@ -549,6 +549,6 @@
   column-gutter: 0pt,
   row-gutter: 17pt,
   align: (left, left),
-  [#pad(left: 6pt)[[1].]], [R. E. Uhrig, “Introduction to Artificial Neural Networks”, in Proceedings of the IEEE IECON 21st International Conference on Industrial Electronics, Control, and Instrumentation, vol. 1, 1995, pp. 33-37.],
-  [#pad(left: 6pt)[[2].]], [D. L. Carn and D. Grimaldi, “ANN based demodulator for UMTS signal measurements”, Measurement, vol. 39, no. 10, pp. 877-883, 2006.],
+  [#pad(left: 6pt)[[1]]], [R. E. Uhrig, “Introduction to Artificial Neural Networks”, in #emph[Proceedings of the IEEE IECON 21st International Conference on Industrial Electronics, Control, and Instrumentation], vol. 1, 1995, pp. 33–37.],
+  [#pad(left: 6pt)[[2]]], [D. L. Carn and D. Grimaldi, “ANN based demodulator for UMTS signal measurements”, #emph[Measurement], vol. 39, no. 10, pp. 877–883, 2006.],
 )
