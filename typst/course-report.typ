@@ -70,15 +70,15 @@
   tab-c.update(0)
   pagebreak(weak: true)
   set par(leading: 0pt, spacing: 0pt, first-line-indent: 0pt)
-  v(78pt)
+  v(95.2pt)
   context {
     let n = chapter-c.get().first()
     align(center)[
       #text(size: 24.88pt, weight: "bold")[Chapter #n]
-      #v(32pt)
+      #v(40pt)
       #text(size: 24.88pt, weight: "bold")[#upper(name)]
     ]
-    v(30pt)
+    v(22.1pt)
     metadata((kind: "heading", level: 1, num: str(n), title: name, body: true))
   }
   set par(leading: 9.985pt, spacing: 9.985pt, first-line-indent: 15pt)
@@ -92,7 +92,7 @@
     let c = chapter-c.get().first()
     let s = section-c.get().first()
     let num = numbering("1.1", c, s)
-    v(20pt)
+    v(27.9pt)
     block[#text(size: 17.28pt, weight: "bold")[#num#h(0.6em)#name]]
     v(6pt)
     metadata((kind: "heading", level: 2, num: num, title: name, body: true))
@@ -116,7 +116,7 @@
 }
 
 #let rednote(body) = align(left)[
-  #set par(leading: 4pt, spacing: 0pt, first-line-indent: 0pt)
+  #set par(leading: 8pt, spacing: 0pt, first-line-indent: 0pt)
   #text(size: 14.4pt, weight: "bold", fill: red)[#body]
 ]
 
@@ -185,9 +185,9 @@
 #let toc-page() = {
   pagebreak(weak: true)
   set par(leading: 0pt, spacing: 0pt, first-line-indent: 0pt)
-  v(20pt)
+  v(87.3pt)
   align(center)[#text(size: 24.88pt, weight: "bold")[TABLE OF CONTENTS]]
-  v(34pt)
+  v(50.8pt)
   context {
     for entry in heading-entries() {
       let lvl = entry.value.level
@@ -196,7 +196,7 @@
       let numbered = entry.value.num != none and entry.value.num != ""
       if lvl == 1 {
         let label = if numbered { [#entry.value.num#h(0.7em)] } else { [] }
-        block(height: 23pt, above: 4pt)[
+        block(height: 18pt, above: 11.3pt)[
           #grid(
             columns: (1fr, auto),
             column-gutter: 0pt,
@@ -206,7 +206,7 @@
           )
         ]
       } else {
-        block(height: 19.7pt)[
+        block(height: 18pt)[
           #grid(
             columns: (18pt, 27.6pt, auto, 1fr, auto),
             column-gutter: 0pt,
@@ -224,12 +224,12 @@
 #let list-page(kind, title) = {
   pagebreak(weak: true)
   set par(leading: 0pt, spacing: 0pt, first-line-indent: 0pt)
-  v(20pt)
+  v(87.3pt)
   align(center)[#text(size: 24.88pt, weight: "bold")[#title]]
   context {
     metadata((kind: "heading", level: 1, num: none, title: title, body: false))
   }
-  v(34pt)
+  v(60.1pt)
   context {
     let items = query(metadata).filter(m => {
       let v = m.value
@@ -254,9 +254,9 @@
 #let frontheading(title, body) = {
   pagebreak(weak: true)
   set par(leading: 0pt, spacing: 0pt, first-line-indent: 0pt)
-  v(16pt)
+  v(4.7pt)
   align(center)[#text(size: 17.28pt, weight: "bold")[#title]]
-  v(16pt)
+  v(12.3pt)
   context {
     metadata((kind: "heading", level: 1, num: none, title: title, body: false))
   }
@@ -270,36 +270,28 @@
 #let title-page() = {
   page(paper: "a4", margin: 0.8in, header: none, footer: none, numbering: none)[
     #set text(font: body-font, size: 14.4pt, lang: "en")
-    #set par(leading: 8.5pt, spacing: 0pt, first-line-indent: 0pt)
-    #align(center)[
-      #text(size: 17.28pt, weight: "bold", fill: red)[#title]
-      #v(1.65cm)
-      #text(weight: "bold")[A PROJECT REPORT]
-      #linebreak()
-      #text(weight: "bold")[(#coursecode #coursename)]
-      #v(1.35cm)
-      #text(weight: "bold")[Submitted by]
-      #v(2.6cm)
-      #for (i, s) in rows.enumerate() {
-        text(size: 17.28pt, fill: red)[#s.roll #h(1cm) #s.name]
-        if i < rows.len() - 1 { v(0.5cm) } else { v(2.0cm) }
-      }
-      #text(size: 17.28pt, weight: "bold")[#upper(degree)]
-      #v(1.6cm)
-      #text(weight: "bold")[IN]
-      #v(1.6cm)
-      #text(size: 17.28pt, weight: "bold")[#upper(branch)]
-      #v(1.6cm)
-      #image("amrita_logo_full.png", width: 3.1in)
-      #v(1.9cm)
-      #upper(school)
-      #linebreak()
-      #upper(university)
-      #linebreak()
-      #upper(campus)
-      #linebreak()
-      #upper(month)
-    ]
+    #let y17(v) = v - 55.6pt
+    #let y14(v) = v - 56.0pt
+
+    #place(top + center, dy: y17(60pt))[#text(size: 17.28pt, weight: "bold", fill: red)[#title]]
+    #place(top + center, dy: y14(116.7pt))[#text(weight: "bold")[A PROJECT REPORT]]
+    #place(top + center, dy: y14(139.3pt))[#text(weight: "bold")[(#coursecode #coursename)]]
+    #place(top + center, dy: y14(194pt))[#text(weight: "bold")[Submitted by]]
+
+    #for (i, s) in rows.enumerate() {
+      place(top + center, dy: y17(256.7pt + i * 30.6pt))[
+        #text(size: 17.28pt, fill: red)[#s.roll #h(1cm) #s.name]
+      ]
+    }
+
+    #place(top + center, dy: y17(414pt))[#text(size: 17.28pt, weight: "bold")[#upper(degree)]]
+    #place(top + center, dy: y14(466.7pt))[#text(weight: "bold")[IN]]
+    #place(top + center, dy: y17(515.3pt))[#text(size: 17.28pt, weight: "bold")[#upper(branch)]]
+    #place(top + center, dy: 499.1pt)[#image("amrita_logo_full.png", width: 3.1in)]
+    #place(top + center, dy: y14(671.3pt))[#upper(school)]
+    #place(top + center, dy: y14(693.3pt))[#upper(university)]
+    #place(top + center, dy: y14(715.3pt))[#upper(campus)]
+    #place(top + center, dy: y14(738pt))[#upper(month)]
   ]
 }
 
@@ -309,57 +301,50 @@
 #let certificate-page() = {
   page(paper: "a4", margin: 0.8in, header: none, footer: none, numbering: none)[
     #set text(font: body-font, size: 12pt, lang: "en")
-    #set par(leading: 0pt, spacing: 0pt, first-line-indent: 0pt, justify: false)
-    #align(center)[
-      #text(size: 14.4pt)[#upper(university)]
-      #linebreak()
-      #v(0.3cm)
-      #text(size: 14.4pt)[#upper(school)]
-      #linebreak()
-      #v(0.3cm)
-      #text(size: 14.4pt)[BENGALURU, 560035]
-      #v(0.5cm)
-      #image("amrita_logo_full.png", width: 2.48in)
-      #v(0.5cm)
-      #text(size: 14.4pt, weight: "bold")[BONAFIDE CERTIFICATE]
-      #v(0.5cm)
-      #set par(leading: 6pt, spacing: 0pt, first-line-indent: 0pt, justify: false)
+    #let y12(v) = v - 56.0pt
+    #let y14(v) = v - 56.0pt
+    #let y17(v) = v - 55.6pt
 
-      This is to certify that the project report entitled
-      #text(weight: "bold")[“#text(fill: red)[#title]”] submitted by
+    #place(top + center, dy: y14(62pt))[#text(size: 14.4pt)[#upper(university)]]
+    #place(top + center, dy: y14(86pt))[#text(size: 14.4pt)[#upper(school)]]
+    #place(top + center, dy: y14(109.3pt))[#text(size: 14.4pt)[BENGALURU, 560035]]
+    #place(top + center, dy: 79.3pt)[#image("amrita_logo_full.png", width: 2.48in)]
+    #place(top + center, dy: y14(207.3pt))[#text(size: 14.4pt, weight: "bold")[BONAFIDE CERTIFICATE]]
 
-      #v(0.4cm)
-      #grid(
-        columns: (auto, auto),
-        column-gutter: 1cm,
-        row-gutter: 0.25cm,
-        align: center,
-        ..rows.map(s => (
-          text(size: 17.28pt, fill: red)[#s.roll],
-          text(size: 17.28pt)[#s.name],
-        )).flatten(),
-      )
-      #v(0.4cm)
-
-      #set text(size: 11.5pt)
-      in partial fulfillment of the requirements of the course #coursecode\ - #coursename, as part of the #degree\ degree in #text(weight: "bold")[“#upper(branch)”], is a bonafide record of the work carried out under my guidance and supervision at #school, Bengaluru.
-      #set text(size: 12pt)
-
-      #v(2.8cm)
-      #set par(leading: 6pt, spacing: 0pt, first-line-indent: 0pt)
-      #align(right)[
-        #text(fill: red)[#guide]
-        #linebreak()
-        #text(fill: red)[#guidedesignation]
-        #linebreak()
-        #guidedepartment
-        #linebreak()
-        #guideschool
-        #linebreak()
-        #guideuniversity
+    #place(top + center, dy: y12(241.3pt))[
+      #block(width: 100%)[
+        #set par(justify: false, leading: 10pt, spacing: 0pt)
+        #align(center)[
+          This is to certify that the project report entitled #text(weight: "bold")[“#text(fill: red)[#title]”] submitted by
+        ]
       ]
+    ]
 
-      #v(4cm)
+    #for (i, s) in rows.enumerate() {
+      place(top + left, dx: 139.1pt, dy: y17(272.7pt + i * 27.3pt))[
+        #text(size: 17.28pt, fill: red)[#s.roll]
+      ]
+      place(top + left, dx: 293.1pt, dy: y17(272.7pt + i * 27.3pt))[
+        #text(size: 17.28pt)[#s.name]
+      ]
+    }
+
+    #place(top + left, dx: 0pt, dy: y12(388pt))[
+      #block(width: 100%)[
+        #set par(justify: false, leading: 10pt, spacing: 0pt, first-line-indent: 0pt)
+        #align(center)[
+          in partial fulfillment of the requirements of the course #coursecode\ - #coursename, as part of the #degree\ degree in #text(weight: "bold")[“#upper(branch)”], is a bonafide record of the work carried out under my guidance and supervision at #school, Bengaluru.
+        ]
+      ]
+    ]
+
+    #place(top + right, dx: -9.7pt, dy: y12(502.7pt))[#text(fill: red)[#guide]]
+    #place(top + right, dx: -9.7pt, dy: y12(520.7pt))[#text(fill: red)[#guidedesignation]]
+    #place(top + right, dx: -9.7pt, dy: y12(538.7pt))[#guidedepartment]
+    #place(top + right, dx: -9.7pt, dy: y12(556.7pt))[#guideschool]
+    #place(top + right, dx: -9.7pt, dy: y12(574pt))[#guideuniversity]
+
+    #place(top + center, dy: y12(663.3pt))[
       This project report was evaluated on #text(fill: red, weight: "bold")[Date].
     ]
   ]
@@ -380,11 +365,15 @@
 #set page(
   numbering: "i",
   header: none,
-  footer: context align(center)[#counter(page).display()],
+  footer: context {
+    v(8.7pt)
+    align(center)[#counter(page).display()]
+  },
 )
 #counter(page).update(1)
 
 #frontheading("ACKNOWLEDGEMENTS")[
+  #set text(size: 11.6pt)
   The satisfaction that accompanies the successful completion of any task would be incomplete without mentioning the people who made it possible, and whose constant encouragement and guidance have been a source of inspiration throughout the course of this project work.
 
   We offer our sincere pranams at the lotus feet of #strong[“AMMA,” MATA AMRITANANDAMAYI DEVI], who showered her blessings upon us throughout the course of this project work.
@@ -407,16 +396,16 @@
 // ---------------- Abbreviations ----------------
 #pagebreak(weak: true)
 #set par(leading: 0pt, spacing: 0pt, first-line-indent: 0pt)
-#v(16pt)
+#v(14pt)
 #align(left)[#text(size: 24.88pt, weight: "bold")[Abbreviations]]
-#v(20pt)
+#v(60.7pt)
 #context {
   metadata((kind: "heading", level: 1, num: none, title: "ABBREVIATIONS", body: false))
 }
 #grid(
   columns: (auto, auto, 1fr),
   column-gutter: 1cm,
-  row-gutter: 6pt,
+  row-gutter: 10pt,
   align: (left, left, left),
   [TT], [--], [Truth Table],
   [ANF], [--], [Algebraic Normal Form],
@@ -425,6 +414,7 @@
 // ---------------- Body ----------------
 #set page(
   numbering: "1",
+  margin: (top: 0.8in - 8pt, bottom: 0.8in, left: 0.8in, right: 0.8in),
   header: context {
     set text(font: body-font, size: 12pt)
     grid(
@@ -437,6 +427,7 @@
   },
   footer: context {
     set text(font: body-font, size: 12pt)
+    v(8.7pt)
     grid(
       columns: (1fr, auto),
       column-gutter: 0pt,
@@ -459,9 +450,13 @@
   #section("fourth section if any")[Text.]
   #section("fifth section if any")[Text.]
 
-  #v(12pt)
+  #v(24pt)
+  #align(left)[
+    #set par(leading: 0pt, spacing: 0pt, first-line-indent: 0pt)
+    #h(18pt)#text(size: 12pt, weight: "bold", fill: red)[The content of the report should be a minimum of 25 pages.]
+  ]
+  #v(16.7pt)
   #rednote[
-    The content of the report should be a minimum of 25 pages.\
     Chapter name to be included in the left side of the header.\
     All figures must be numbered and titled.\
     All figures should be referred and explained in detail.
@@ -472,7 +467,7 @@
   #section("title of first section in this chapter")[
     Write about the environment design and explain the system that is used for the project.
 
-    #v(6pt)
+    #v(1.4pt)
     #rednote[
       All figures must be numbered and titled.\
       All figures should be referred and explained in detail.
@@ -481,11 +476,13 @@
     #v(6pt)
     #fig(placeholder-box, [add fig name])
 
+    #v(15pt)
     Fig. 2.1 shows an example figure.
   ]
 ]
 
 #chapter("METHODOLOGY USED")[
+  #v(18.7pt)
   Write about the methodologies used in the project, such as forward or inverse kinematics, path planning, and control algorithms.
 
   #section("Methodology")[
@@ -503,7 +500,7 @@
       All figures should be referred and explained in detail.
     ]
 
-    #v(6pt)
+    #v(16pt)
     #tab(2, (
       toprule,
       [*Module*], [*Description*],
@@ -513,11 +510,13 @@
       bottomrule,
     ), [Modules and their descriptions])
 
+    #v(20pt)
     Table 4.1 lists the modules used in the project.
   ]
 ]
 
 #chapter("RESULTS AND ANALYSIS")[
+  #v(18.7pt)
   With figures, explain one ideal case and at least two non-ideal cases that were recorded during the project.
 
   #section("Ideal case")[
@@ -530,6 +529,7 @@
 ]
 
 #chapter("CONCLUSION")[
+  #v(18.7pt)
   Write the conclusion of the project here.
 ]
 
@@ -537,17 +537,17 @@
 #chapter-title.update("REFERENCES")
 #pagebreak(weak: true)
 #set par(leading: 0pt, spacing: 0pt, first-line-indent: 0pt)
-#v(20pt)
+#v(88pt)
 #align(center)[#text(size: 24.88pt, weight: "bold")[References]]
-#v(20pt)
+#v(42.7pt)
 #context {
   metadata((kind: "heading", level: 1, num: none, title: "REFERENCES", body: true))
 }
-#set par(leading: 3pt, spacing: 6pt, first-line-indent: 0pt, justify: true)
+#set par(leading: 6pt, spacing: 6pt, first-line-indent: 0pt, justify: true)
 #grid(
   columns: (28.9pt, 1fr),
   column-gutter: 0pt,
-  row-gutter: 8.5pt,
+  row-gutter: 17pt,
   align: (left, left),
   [#pad(left: 6pt)[[1].]], [R. E. Uhrig, “Introduction to Artificial Neural Networks”, in Proceedings of the IEEE IECON 21st International Conference on Industrial Electronics, Control, and Instrumentation, vol. 1, 1995, pp. 33-37.],
   [#pad(left: 6pt)[[2].]], [D. L. Carn and D. Grimaldi, “ANN based demodulator for UMTS signal measurements”, Measurement, vol. 39, no. 10, pp. 877-883, 2006.],
